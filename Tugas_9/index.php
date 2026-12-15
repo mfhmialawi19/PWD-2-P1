@@ -1,4 +1,10 @@
 <?php
+session_start();
+if (!isset($_SESSION['login'])) {
+    header("Location: login.php?pesan=belum_login");
+    exit;
+}
+
 include 'database.php';
 $query = mysqli_query($koneksi, "SELECT * FROM buku ORDER BY id DESC");
 ?>
@@ -15,8 +21,23 @@ $query = mysqli_query($koneksi, "SELECT * FROM buku ORDER BY id DESC");
             color: #222;
         }
 
-        h2 {
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 820px;
             margin-bottom: 14px;
+        }
+
+        h2 {
+            margin: 0;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 14px;
         }
 
         .btn {
@@ -50,6 +71,11 @@ $query = mysqli_query($koneksi, "SELECT * FROM buku ORDER BY id DESC");
         .btn-hapus {
             background-color: red;
             padding: 5px 11px;
+        }
+
+        .btn-logout {
+            background-color: #475569;
+            padding: 7px 13px;
         }
 
         table {
@@ -87,7 +113,14 @@ $query = mysqli_query($koneksi, "SELECT * FROM buku ORDER BY id DESC");
     </style>
 </head>
 <body>
-    <h2>Daftar Buku Perpustakaan</h2>
+    <div class="top-bar">
+        <h2>Daftar Buku Perpustakaan</h2>
+        <div class="user-info">
+            <span>Halo, <strong><?= htmlspecialchars($_SESSION['nama']); ?></strong></span>
+            <a href="logout.php" class="btn btn-logout" onclick="return confirm('Yakin ingin logout?')">Logout</a>
+        </div>
+    </div>
+
     <a href="tambah.php" class="btn btn-tambah">+ Tambah Buku Baru</a>
 
     <table>
